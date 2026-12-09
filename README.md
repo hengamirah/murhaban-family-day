@@ -1,4 +1,4 @@
-# Murhaban Family Day
+# Muharban Family Day
 
 A shared planner for the family day: register your family, mark the dates you can't make, suggest dates and places. The welcome page shows a 3D garden party where everyone registered walks around.
 

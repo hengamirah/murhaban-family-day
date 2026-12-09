@@ -1,4 +1,4 @@
--- Murhaban Family Day: run this once in Supabase (SQL Editor > New query > Run).
+-- Muharban Family Day: run this once in Supabase (SQL Editor > New query > Run).
 -- One table holds everything: families, dates, places, notes and likes.
 
 create table if not exists public.fd_items (
