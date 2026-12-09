@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murhaban Family Day</title>
+<meta name="description" content="Plan the Murhaban Family Day together: register your family, mark the dates you can't make it, and suggest a place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: warm, cheerful family party, still easy for aunties and uncles to use
+   IDEA a garden-party invitation that doubles as the family's sign-up sheet
+   PICTURE live 3D garden: house, pool, barbecue corner, one character per registered person
+   COLOUR white ground, pool blue leads, sunshine yellow support, coral accent; night navy in dark
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT scene full-bleed with title in its sky corner; tabs below a slim sticky bar; calendar centre, family strips at side */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1828);--ink:light-dark(#14233a,#eef3fa);--mute:light-dark(#55657d,#a7b6cb);--line:light-dark(#dde5ef,#24354d);--panel:light-dark(#f4f8fc,#132238);--blue:light-dark(#1769c9,#5aa8ff);--sun:#ffc23d;--coral:light-dark(#e8424a,#ff6b70);--free:light-dark(#2f9e5b,#47c27a);--freeT:light-dark(#dff4e7,#173b28);--c1:light-dark(#fff1c7,#4a3a12);--c2:light-dark(#ffd9c9,#5a2a1a);--c3:light-dark(#ffb3b0,#6e2228)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:600}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.brand{font:800 20px "Baloo 2",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;min-height:40px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--blue);color:#fff}
+nav a:hover:not([aria-current]){background:var(--panel)}
+.me{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:76px;resize:vertical}
+.me select{width:auto;max-width:220px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:700 16px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.warn{background:var(--coral)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn:hover{filter:brightness(1.07)}
+#status{padding:0 max(5vw,16px)}
+#status p{max-width:1240px;margin:10px auto 0;padding:10px 14px;border-radius:10px;background:var(--c1);font-weight:600}
+.hero{position:relative;height:clamp(380px,64vh,640px);background:#bfe6ff;overflow:hidden}
+.hero canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.heroText{position:absolute;left:max(5vw,16px);top:20px;max-width:min(460px,calc(100% - 32px));background:rgba(255,255,255,.9);color:#14233a;padding:18px 20px;border-radius:18px}
+.heroText p{margin:8px 0 14px}
+.heroText .when{font-weight:700;color:#1769c9}
+.noscene{display:grid;place-items:center;color:#14233a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.stat{background:var(--panel);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Baloo 2",sans-serif}
+.stat span{color:var(--mute);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.head p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.panel{background:var(--panel);border-radius:18px;padding:18px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.form .full{grid-column:1/-1}
+.form .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw label{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid transparent;display:block}
+.sw input:checked+label{border-color:var(--ink)}
+.sw input:focus-visible+label{outline:3px solid var(--sun)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start;background:var(--bg)}
+.card .who{display:flex;align-items:center;gap:10px}
+.card .shirt{width:30px;height:30px;border-radius:9px;flex:none}
+.card p{margin:0}
+.mute{color:var(--mute);font-size:14px}
+.tag{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--freeT);color:var(--free);white-space:nowrap}
+.tag.wait{background:var(--c1);color:light-dark(#8a5a00,#ffd27a)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mute)}
+.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-bottom:18px}
+.best div{border-radius:14px;padding:12px 14px;background:var(--freeT)}
+.best b{display:block;font:800 22px/1.1 "Baloo 2",sans-serif}
+.best span{font-size:14px}
+.cal3{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.month h3{margin-bottom:8px}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:13px;font-weight:700;color:var(--mute);text-align:center}
+.day{position:relative;aspect-ratio:1/1;min-height:40px;border:0;border-radius:10px;font:700 15px Nunito,sans-serif;color:var(--ink);background:var(--panel);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}
+.day small{font-size:11px;font-weight:600;line-height:1}
+.day.c0{background:var(--freeT)}.day.c1{background:var(--c1)}.day.c2{background:var(--c2)}.day.c3{background:var(--c3)}
+.day.we{box-shadow:inset 0 -3px 0 var(--blue)}
+.day.mine::after{content:"";position:absolute;inset:4px;border:2.5px solid var(--coral);border-radius:8px}
+.day.past{opacity:.35;cursor:default}
+.day.hol small{color:var(--coral)}
+.day:hover:not(.past){filter:brightness(.96)}
+.editbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--panel);margin-bottom:14px}
+.keys{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin-top:12px}
+.keys i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.fam{padding:12px 0;border-bottom:1px solid var(--line)}
+.fam .who{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.strip{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px;margin-top:6px}
+.strip i{display:block;aspect-ratio:1/1;border-radius:2px;background:var(--freeT)}
+.strip i.x{background:var(--coral)}
+.strip i.p{opacity:.3}
+.strip i.n{background:transparent}
+.fam .ch{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.fam .ch span{font-size:13px;padding:1px 8px;border-radius:999px;background:var(--c2)}
+.notes{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.note{font-size:15px}
+.note b{font-weight:700}
+.addnote{display:flex;gap:6px}
+.addnote input{min-height:40px}
+.like.on{background:var(--coral)}
+.mem{width:100%;border-collapse:collapse;margin-top:6px}
+.mem th{text-align:left;font-size:14px;color:var(--mute);font-weight:700;padding:0 4px 4px}
+.mem td{padding:3px 4px}
+.mem td:nth-child(2){width:5.5em}
+.mem td:nth-child(3),.mem th:nth-child(3){width:44px}
+.mem .x{width:40px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--mute);font:700 20px/1 Nunito,sans-serif;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sugform{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;gap:10px;align-items:end}
+.sugform label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.day.sug::before{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.sugd{font:800 24px/1.1 "Baloo 2",sans-serif}
+@media(max-width:640px){.sugform{grid-template-columns:minmax(0,1fr)}}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pl{position:absolute;left:0;top:0;font:700 13px/1.3 Nunito,sans-serif;background:#fff;color:#14233a;padding:1px 8px;border-radius:999px;border:2px solid;white-space:nowrap;will-change:transform}
+.pl::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-4px;border:4px solid transparent;border-top-color:inherit}
+.heroText{z-index:2}
+.mlist{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}
+.mlist span:nth-child(even){color:var(--mute);white-space:nowrap;text-align:right}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14233a;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;max-width:calc(100% - 32px);z-index:9}
+@media(max-width:900px){.cal3{grid-template-columns:minmax(0,1fr)}.cal3 aside{order:2}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.months{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}.heroText{top:12px;padding:14px 16px}.heroText p:not(.when){display:none}.me{width:100%}.me select{flex:1;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#welcome">Murhaban Family Day</a>
+  <nav aria-label="Sections">
+    <a href="#welcome">Welcome</a><a href="#families">Families</a><a href="#dates">Dates</a><a href="#places">Location</a>
+  </nav>
+  <label class="me" for="me">My family <select id="me"><option value="">Choose…</option></select></label>
+</div></header>
+<div id="status"></div>
+
+<main>
+<section id="v-welcome">
+  <div class="hero" id="scene">
+    <div class="heroText">
+      <h1>Welcome to the Murhaban Family Day</h1>
+      <p class="when">December 2026 or January 2027. Date and place to be decided together.</p>
+      <p>Register your family, mark the days you can't make it, and suggest a place. Every person you register joins the party below.</p>
+      <a class="btn" href="#families">Register your family</a>
+    </div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="legend" id="legend"></div>
+    <p class="hint" id="scenehint">Drag the garden to look around. Shirt colours match each family.</p>
+  </div></div>
+</section>
+
+<section id="v-families" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Families</h2><p>One lead per family registers the household and speaks for everyone in it on dates and places.</p></div><div id="famtotal" class="chip"></div></div>
+  <div class="two">
+    <form class="panel form" id="famform" autocomplete="off">
+      <h3 class="full" id="famformtitle">Register a family</h3>
+      <label class="full">Family lead<input id="f-lead" required maxlength="60" placeholder="e.g. Ahmad Murhaban"><span class="mute" style="font-weight:400">The family is listed under this name. The lead replies for everyone.</span></label>
+      <div class="full"><b style="font-size:15px">Family members coming</b>
+        <table class="mem"><thead><tr><th>Name</th><th>Age</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="f-rows"></tbody></table>
+        <div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn sm ghost" type="button" id="f-addrow">Add member</button><span class="mute" id="f-count"></span></div>
+      </div>
+      <div class="full"><b style="font-size:15px">Shirt colour in the party scene</b><div class="sw" id="f-color"></div></div>
+      <div class="full row"><button class="btn" type="submit" id="f-save">Register family</button><button class="btn ghost" type="button" id="f-cancel" hidden>Cancel edit</button></div>
+    </form>
+    <div class="cards" id="famlist"></div>
+  </div>
+</div></section>
+
+<section id="v-dates" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Which dates work?</h2><p>Family leads: tap the days your family <b>cannot</b> come. Green days are free for everyone who has replied.</p></div></div>
+  <div class="best" id="best"></div>
+  <div class="panel" style="margin-bottom:20px">
+    <div class="head" style="margin-bottom:10px"><div><h3>Suggested dates</h3><p>Propose a date for everyone to consider. Families can say it works for them.</p></div></div>
+    <form class="sugform" id="sugform" autocomplete="off">
+      <label>Date<select id="s-date" required></select></label>
+      <label>Note (optional)<input id="s-note" maxlength="160" placeholder="e.g. School holidays, long weekend"></label>
+      <button class="btn" type="submit">Suggest date</button>
+    </form>
+    <div class="cards" id="sugs" style="margin-top:14px"></div>
+  </div>
+  <div class="cal3">
+    <aside><h3>Each family</h3><div id="famstrips"></div></aside>
+    <div>
+      <div class="editbar" id="editbar"></div>
+      <div class="months" id="months"></div>
+      <div class="keys"><span><i style="background:var(--freeT)"></i>Everyone free</span><span><i style="background:var(--c1)"></i>1 family busy</span><span><i style="background:var(--c2)"></i>2 busy</span><span><i style="background:var(--c3)"></i>3 or more busy</span><span><i style="border:2.5px solid var(--coral)"></i>My family busy</span><span><i style="box-shadow:inset 0 -3px 0 var(--blue);background:var(--panel)"></i>Weekend</span><span><i style="background:var(--blue);border-radius:50%;width:10px;height:10px"></i>Suggested date</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="v-places" class="band" hidden><div class="wrap">
+  <div class="head"><div><h2>Where shall we go?</h2><p>Suggest a place with a Google Maps or Waze link. Families can like a place and leave notes.</p></div></div>
+  <div class="two">
+    <form class="panel form" id="locform" autocomplete="off">
+      <h3 class="full">Suggest a place</h3>
+      <label class="full">Place name<input id="l-name" required maxlength="80" placeholder="e.g. Homestay with pool, Bangi"></label>
+      <label class="full">Map or website link<input id="l-link" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/…"></label>
+      <label class="full">Suggested by<input id="l-by" required maxlength="60"></label>
+      <label class="full">Why this place? Price, size, facilities<textarea id="l-desc" maxlength="800"></textarea></label>
+      <div class="full"><button class="btn" type="submit">Add place</button></div>
+    </form>
+    <div class="cards" id="loclist"></div>
+  </div>
+</div></section>
+</main>
+<div id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* Supabase settings: Project Settings > API (or Data API). The anon / publishable key is meant to be public. */
+const SUPABASE_URL='PASTE_PROJECT_URL';
+const SUPABASE_KEY='PASTE_ANON_KEY';
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL=['#ff5a5f','#ffb400','#00a6a6','#2f6fe4','#8e5cf7','#ff7eb6','#3bb273','#ff7a1a','#27408b','#d7263d','#9bc53d','#a0522d'];
+const S={db:null,fams:[],locs:[],notes:[],likes:[],sugs:[],dlikes:[],me:'',editId:null,loaded:false};
+try{S.me=localStorage.getItem('mfd-me')||''}catch(e){}
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=key(new Date());
+const MONTHS=[[2026,11],[2027,0]];
+const DAYS=[];for(const[y,m]of MONTHS){const n=new Date(y,m+1,0).getDate();for(let d=1;d<=n;d++)DAYS.push(new Date(y,m,d))}
+const HOL={'2026-12-25':'Christmas','2027-01-01':'New Year'};
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const nice=k=>{const[y,m,d]=k.split('-').map(Number);const t=new Date(y,m-1,d);return DN[t.getDay()]+' '+d+' '+MN[m-1]};
+const fam=id=>S.fams.find(f=>f.id===id);
+const num=v=>Math.max(0,Math.min(30,parseInt(v,10)||0));
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3600)};
+const status=(t)=>{$('#status').innerHTML=t?'<p>'+esc(t)+'</p>':''};
+
+async function save(fn,ok){
+  if(!S.db){toast('Not connected to the shared list yet. Please refresh the page.');return null}
+  try{const r=await fn(S.db);if(ok)toast(ok);return r||true}
+  catch(e){toast("Couldn't save. Check your internet and try again.");return null}
+}
+const Q={};const queue=(id,fn)=>{const p=(Q[id]||Promise.resolve()).then(fn);Q[id]=p.catch(()=>{});return p};
+
+/* ---------- routing ---------- */
+const TABS=['welcome','families','dates','places'];
+let sceneOn=true;
+function route(){
+  let h=location.hash.slice(1);if(!TABS.includes(h))h='welcome';
+  for(const t of TABS)$('#v-'+t).hidden=t!==h;
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  sceneOn=h==='welcome';if(sceneOn&&R)R.fit();
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ---------- me selector ---------- */
+function renderMe(){
+  const sel=$('#me');const fs=[...S.fams].sort((a,b)=>String(a.name).localeCompare(b.name));
+  sel.innerHTML='<option value="">'+(fs.length?'Choose…':'Register first')+'</option>'+fs.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>').join('');
+  if(S.me&&!fam(S.me)&&S.loaded)S.me='';
+  sel.value=S.me;
+}
+$('#me').addEventListener('change',e=>{S.me=e.target.value;try{localStorage.setItem('mfd-me',S.me)}catch(_){}renderAll()});
+
+/* ---------- families ---------- */
+$('#f-color').innerHTML=PAL.map((c,i)=>'<input type="radio" name="fc" id="fc'+i+'" value="'+c+'"'+(i?'':' checked')+'><label for="fc'+i+'" style="background:'+c+'" title="Colour '+(i+1)+'"></label>').join('');
+const KID=13;
+const mem=m=>typeof m==='string'?{name:m,age:''}:{name:String(m&&m.name||''),age:m&&m.age!==''&&m.age!=null?m.age:''};
+function addRow(name='',age=''){
+  const tr=document.createElement('tr');const i=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  tr.innerHTML='<td><input class="mn" maxlength="50" aria-label="Member name" id="mn-'+i+'"></td><td><input class="ma" type="number" min="0" max="120" inputmode="numeric" aria-label="Age" id="ma-'+i+'"></td><td><button type="button" class="x" aria-label="Remove member">×</button></td>';
+  tr.querySelector('.mn').value=name;tr.querySelector('.ma').value=age;$('#f-rows').append(tr);countRows();return tr}
+function readRows(){return[...document.querySelectorAll('#f-rows tr')].map(tr=>({name:tr.querySelector('.mn').value.trim(),age:tr.querySelector('.ma').value===''?'':Math.max(0,Math.min(120,parseInt(tr.querySelector('.ma').value,10)||0))})).filter(m=>m.name)}
+function countRows(){const ms=readRows(),k=ms.filter(m=>m.age!==''&&m.age<KID).length;const pl=(n,a,b)=>n+' '+(n===1?a:b);$('#f-count').textContent=ms.length?pl(ms.length,'person','people')+': '+pl(ms.length-k,'adult','adults')+', '+pl(k,'kid','kids')+' (under '+KID+')':'Add at least one person'}
+$('#f-addrow').addEventListener('click',()=>addRow().querySelector('.mn').focus());
+$('#f-rows').addEventListener('input',countRows);
+$('#f-rows').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;b.closest('tr').remove();if(!$('#f-rows').children.length)addRow();countRows()});
+$('#f-rows').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const tr=e.target.closest('tr');if(!tr.nextElementSibling)addRow().querySelector('.mn').focus();else tr.nextElementSibling.querySelector('.mn').focus()}});
+$('#f-lead').addEventListener('change',()=>{const f=$('#f-rows .mn');if(f&&!f.value){f.value=$('#f-lead').value.trim();countRows()}});
+function resetForm(){S.editId=null;$('#famform').reset();$('#f-rows').innerHTML='';addRow();addRow();addRow();$('#famformtitle').textContent='Register a family';$('#f-save').textContent='Register family';$('#f-cancel').hidden=true;
+  const used=new Set(S.fams.map(f=>f.color));const free=PAL.findIndex(c=>!used.has(c));$('#fc'+Math.max(0,free)).checked=true}
+$('#f-cancel').addEventListener('click',resetForm);
+$('#famform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const ms=readRows().slice(0,40);
+  if(!ms.length){toast('Add at least one family member with their name.');$('#f-rows .mn').focus();return}
+  const kids=ms.filter(m=>m.age!==''&&m.age<KID).length;
+  const lead=$('#f-lead').value.trim();
+  const data={name:lead,lead,adults:ms.length-kids,kids,members:ms,
+    color:(document.querySelector('input[name=fc]:checked')||{}).value||PAL[0],updated:Date.now()};
+  if(!data.name||!data.lead)return;
+  if(S.editId){const id=S.editId;const r=await save(db=>queue(id,()=>db.doc('families/'+id).update(data)),'Family updated');if(r)resetForm()}
+  else{const r=await save(db=>db.collection('families').add({...data,unavailable:[],replied:false,created:Date.now()}),'Welcome, '+data.name+'!');
+    if(r){if(!S.me&&r.id){S.me=r.id;try{localStorage.setItem('mfd-me',S.me)}catch(_){}}resetForm()}}
+});
+function renderFams(){
+  const fs=[...S.fams].sort((a,b)=>(a.created||0)-(b.created||0));
+  const ad=fs.reduce((s,f)=>s+(f.adults||0),0),kd=fs.reduce((s,f)=>s+(f.kids||0),0);
+  $('#famtotal').textContent=fs.length+' families, '+(ad+kd)+' people';
+  $('#famlist').innerHTML=fs.length?fs.map(f=>{
+    const n=(f.adults||0)+(f.kids||0);
+    return '<div class="card"><div class="who"><span class="shirt" style="background:'+esc(f.color||PAL[0])+'"></span><div><h3>'+esc(f.name)+'</h3><span class="mute">Family lead</span></div></div>'+
+    '<p><b>'+n+'</b> '+(n===1?'person':'people')+': '+(f.adults||0)+' adults, '+(f.kids||0)+' kids '+(f.replied?'<span class="tag">Dates in</span>':'<span class="tag wait">Dates not yet</span>')+'</p>'+
+    (f.members&&f.members.length?'<div class="mlist">'+f.members.map(mem).map(m=>'<span>'+esc(m.name)+'</span><span>'+(m.age===''?'':esc(m.age)+(m.age<KID?' (kid)':''))+'</span>').join('')+'</div>':'')+
+    '<div class="acts"><button class="btn sm ghost" data-edit="'+esc(f.id)+'">Edit</button><button class="btn sm ghost" data-del="'+esc(f.id)+'">Remove</button></div></div>'}).join('')
+    :'<div class="empty">'+(S.loaded?'No families yet. Be the first to register yours.':'Loading the family list…')+'</div>';
+}
+let armed=null;
+$('#famlist').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
+  if(ed){const f=fam(ed.dataset.edit);if(!f)return;S.editId=f.id;$('#f-lead').value=f.lead||f.name||'';$('#f-rows').innerHTML='';(f.members||[]).map(mem).forEach(m=>addRow(m.name,m.age));if(!(f.members||[]).length)addRow(f.lead||'');addRow();
+    const i=PAL.indexOf(f.color);if(i>=0)$('#fc'+i).checked=true;$('#famformtitle').textContent='Edit '+f.name;$('#f-save').textContent='Save changes';$('#f-cancel').hidden=false;$('#f-lead').focus()}
+  if(dl){const id=dl.dataset.del;if(armed!==id){armed=id;dl.textContent='Tap again to remove';dl.classList.add('warn');setTimeout(()=>{if(armed===id){armed=null;renderFams()}},4000);return}
+    armed=null;await save(db=>queue(id,()=>db.doc('families/'+id).delete()),'Family removed')}
+});
+
+/* ---------- dates ---------- */
+function dayInfo(){
+  const replied=S.fams.filter(f=>f.replied);const m={};
+  for(const d of DAYS){const k=key(d);m[k]=replied.filter(f=>(f.unavailable||[]).includes(k))}
+  return{replied,m};
+}
+function renderDates(){
+  const{replied,m}=dayInfo();const me=fam(S.me);
+  const fut=DAYS.filter(d=>key(d)>=TODAY);
+  const ranked=fut.map(d=>({k:key(d),n:m[key(d)].length,we:d.getDay()===0||d.getDay()===6})).filter(x=>!HOL[x.k]||true)
+    .sort((a,b)=>a.n-b.n||(b.we-a.we)||a.k.localeCompare(b.k));
+  const wait=S.fams.length-replied.length;
+  $('#best').innerHTML=!S.fams.length?'<div><b>Waiting for families</b><span>Best dates appear once families register and mark busy days.</span></div>':
+    ranked.filter(x=>x.we).slice(0,4).map(x=>'<div style="'+(x.n?'background:var(--c1)':'')+'"><b>'+esc(nice(x.k))+'</b><span>'+(x.n?x.n+' of '+replied.length+' busy':'All '+replied.length+' replied families free')+(HOL[x.k]?', '+HOL[x.k]:'')+'</span></div>').join('')+
+    (wait?'<div style="background:var(--c1)"><b>'+wait+' to reply</b><span>'+S.fams.filter(f=>!f.replied).map(f=>esc(f.name)).join(', ')+'</span></div>':'');
+  const nb=(me&&me.unavailable||[]).length;
+  $('#editbar').innerHTML=me?'<span>Marking busy days for <b>'+esc(me.name)+'</b>: '+(!me.replied?'not replied yet':nb?nb+' busy '+(nb===1?'day':'days'):'free on all days')+'</span>'+
+    '<span class="acts">'+(me.replied?'':'<button class="btn sm" id="nofree">We are free on all days</button>')+(me.replied?'<button class="btn sm ghost" id="undodates">'+(nb?'Clear my dates':'Undo free on all days')+'</button>':'')+'</span>':
+    '<span>Choose <b>My family</b> at the top to mark your busy days.</span>';
+  $('#months').innerHTML=MONTHS.map(([y,mo])=>{
+    const first=new Date(y,mo,1),pad=(first.getDay()+6)%7;
+    const ds=DAYS.filter(d=>d.getMonth()===mo&&d.getFullYear()===y);
+    return '<div class="month"><h3>'+(mo===11?'December 2026':'January 2027')+'</h3><div class="grid7">'+
+    ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<span class="dow">'+d+'</span>').join('')+'<span></span>'.repeat(pad)+
+    ds.map(d=>{const k=key(d),n=m[k].length,past=k<TODAY,we=d.getDay()===0||d.getDay()===6,mine=me&&(me.unavailable||[]).includes(k);
+      const c=replied.length?'c'+Math.min(3,n):'';
+      const tip=nice(k)+(HOL[k]?' ('+HOL[k]+')':'')+(n?': busy: '+m[k].map(f=>f.name).join(', '):replied.length?': everyone free':'');
+      return '<button type="button" class="day '+c+(we?' we':'')+(mine?' mine':'')+(S.sugs.some(s=>s.id===k)?' sug':'')+(past?' past':'')+(HOL[k]?' hol':'')+'" data-k="'+k+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"'+(past?' disabled':'')+'>'+d.getDate()+(HOL[k]?'<small>'+HOL[k].split(' ')[0]+'</small>':n?'<small>'+n+' busy</small>':'')+'</button>'}).join('')+'</div></div>'}).join('');
+  const fs=[...S.fams].sort((a,b)=>(b.replied?1:0)-(a.replied?1:0)||String(a.name).localeCompare(b.name));
+  $('#famstrips').innerHTML=fs.length?fs.map(f=>{const un=f.unavailable||[];
+    const strip=MONTHS.map(([y,mo])=>{const n=new Date(y,mo+1,0).getDate();let s='';for(let d=1;d<=31;d++){if(d>n){s+='<i class="n"></i>';continue}const k=key(new Date(y,mo,d));s+='<i class="'+(un.includes(k)?'x':'')+(k<TODAY?' p':'')+'" title="'+esc(nice(k))+'"></i>'}return s}).join('');
+    return '<div class="fam"><div class="who"><span style="display:flex;gap:8px;align-items:center"><span class="dot" style="background:'+esc(f.color||PAL[0])+'"></span><b>'+esc(f.name)+'</b></span>'+(f.replied?'<span class="tag">Replied</span>':'<span class="tag wait">Waiting</span>')+'</div>'+
+    '<div class="strip" aria-label="Dec and Jan busy days">'+strip+'</div>'+
+    (un.length?'<div class="ch">'+un.filter(k=>k>=TODAY).map(k=>'<span>'+esc(nice(k))+'</span>').join('')+'</div>':f.replied?'<p class="mute" style="margin:6px 0 0">Free on all days</p>':'')+'</div>'}).join('')
+    :'<div class="empty">No families yet.</div>';
+}
+$('#s-date').innerHTML='<option value="">Choose a date</option>'+DAYS.filter(d=>key(d)>=TODAY).map(d=>'<option value="'+key(d)+'">'+esc(nice(key(d)))+' '+d.getFullYear()+'</option>').join('');
+function renderSugs(){
+  const{replied,m}=dayInfo();const me=fam(S.me);
+  const lk=k=>S.dlikes.filter(l=>l.date===k&&fam(l.fam));
+  const ss=[...S.sugs].filter(s=>/^\d{4}-\d\d-\d\d$/.test(s.id)).sort((a,b)=>lk(b.id).length-lk(a.id).length||a.id.localeCompare(b.id));
+  $('#sugs').innerHTML=ss.length?ss.map(s=>{const k=s.id,busy=m[k]||[],l=lk(k),mine=me&&l.some(x=>x.fam===me.id),wait=S.fams.length-replied.length;
+    return '<div class="card"><span class="sugd">'+esc(nice(k))+' '+k.slice(0,4)+'</span><span class="mute">Suggested by '+esc(s.by)+(HOL[k]?'. '+HOL[k]:'')+'</span>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+
+    '<p>'+(k<TODAY?'<span class="tag wait">Date has passed</span>':busy.length?'<span class="tag wait">'+busy.length+' busy</span> <span class="mute">'+busy.map(f=>esc(f.name)).join(', ')+'</span>':replied.length?'<span class="tag">Everyone who replied is free</span>':'<span class="tag wait">No replies yet</span>')+(wait&&replied.length?' <span class="mute">'+wait+' still to reply</span>':'')+'</p>'+
+    '<div class="acts"><button class="btn sm like'+(mine?' on':' ghost')+'" data-dlike="'+k+'">'+(mine?'Works for us':'This works for us')+' ('+l.length+')</button><button class="btn sm ghost" data-sdel="'+k+'">Remove</button></div>'+
+    (l.length?'<p class="mute">'+l.map(x=>esc(fam(x.fam).name)).join(', ')+'</p>':'')+'</div>'}).join('')
+    :'<div class="empty">No suggested dates yet.</div>';
+}
+$('#sugform').addEventListener('submit',async e=>{e.preventDefault();
+  const k=$('#s-date').value;if(!k)return;const me=fam(S.me);
+  if(!me){toast('Choose My family at the top first.');$('#me').focus();return}
+  if(S.sugs.some(s=>s.id===k)){toast(nice(k)+' is already suggested.');return}
+  if(await save(db=>db.doc('dates/'+k).set({by:me.name,note:$('#s-note').value.trim(),created:Date.now()}),nice(k)+' suggested')){$('#s-date').value='';$('#s-note').value=''}});
+$('#sugs').addEventListener('click',async e=>{
+  const lb=e.target.closest('[data-dlike]'),dl=e.target.closest('[data-sdel]');
+  if(lb){const me=fam(S.me);if(!me){toast('Choose My family at the top first.');return}const k=lb.dataset.dlike,id=k+'__'+me.id,has=S.dlikes.some(l=>l.id===id);
+    await save(db=>queue(id,()=>has?db.doc('datelikes/'+id).delete():db.doc('datelikes/'+id).set({date:k,fam:me.id})))}
+  if(dl){const k=dl.dataset.sdel;if(armed!=='s'+k){armed='s'+k;dl.textContent='Tap again to remove';dl.classList.add('warn');setTimeout(()=>{if(armed==='s'+k){armed=null;renderSugs()}},4000);return}
+    armed=null;await save(db=>db.doc('dates/'+k).delete(),'Date removed')}
+});
+$('#months').addEventListener('click',e=>{
+  const b=e.target.closest('.day');if(!b||b.disabled)return;
+  const f=fam(S.me);if(!f){toast('Choose My family at the top first.');$('#me').focus();return}
+  const set=new Set(f.unavailable||[]);const k=b.dataset.k;set.has(k)?set.delete(k):set.add(k);
+  f.unavailable=[...set].sort();f.replied=true;renderDates();renderWelcome();
+  const id=f.id;save(db=>queue(id,()=>{const cur=fam(id)||f;return db.doc('families/'+id).update({unavailable:cur.unavailable||[],replied:true,updated:Date.now()})}));
+});
+$('#editbar').addEventListener('click',e=>{
+  const f=fam(S.me);if(!f)return;const id=f.id;
+  if(e.target.id==='nofree'){f.replied=true;renderAll();save(db=>queue(id,()=>db.doc('families/'+id).update({replied:true,updated:Date.now()})),'Thanks! Marked as free on all days')}
+  if(e.target.id==='undodates'){const b=e.target;
+    if((f.unavailable||[]).length&&armed!=='dates'){armed='dates';b.textContent='Tap again to clear all your busy days';b.classList.add('warn');setTimeout(()=>{if(armed==='dates'){armed=null;renderDates()}},4000);return}
+    armed=null;f.replied=false;f.unavailable=[];renderAll();save(db=>queue(id,()=>db.doc('families/'+id).update({replied:false,unavailable:[],updated:Date.now()})),'Your dates are cleared')}
+});
+
+/* ---------- places ---------- */
+function renderPlaces(){
+  const me=fam(S.me);if(me&&!$('#l-by').value)$('#l-by').value=me.lead||'';
+  const likesOf=id=>S.likes.filter(l=>l.loc===id&&fam(l.fam));
+  const ls=[...S.locs].sort((a,b)=>likesOf(b.id).length-likesOf(a.id).length||(a.created||0)-(b.created||0));
+  $('#loclist').innerHTML=ls.length?ls.map(l=>{const lk=likesOf(l.id),mine=me&&lk.some(x=>x.fam===me.id);
+    const ns=S.notes.filter(n=>n.loc===l.id).sort((a,b)=>(a.at||0)-(b.at||0));
+    const link=/^https:\/\//i.test(l.link||'')?'<a href="'+esc(l.link)+'" target="_blank" rel="noopener">Open map or link</a>':'';
+    return '<div class="card"><h3>'+esc(l.name)+'</h3><span class="mute">Suggested by '+esc(l.by)+'</span>'+link+(l.desc?'<p>'+esc(l.desc)+'</p>':'')+
+    '<div class="acts"><button class="btn sm like'+(mine?' on':' ghost')+'" data-like="'+esc(l.id)+'">'+(mine?'We like this':'Like')+' ('+lk.length+')</button><button class="btn sm ghost" data-ldel="'+esc(l.id)+'">Remove</button></div>'+
+    (lk.length?'<p class="mute">Liked by '+lk.map(x=>esc(fam(x.fam).name)).join(', ')+'</p>':'')+
+    '<div class="notes">'+ns.map(n=>'<div class="note"><b>'+esc(n.by)+':</b> '+esc(n.text)+'</div>').join('')+
+    '<form class="addnote" data-note="'+esc(l.id)+'"><input maxlength="300" placeholder="Add a note" aria-label="Add a note to '+esc(l.name)+'"><button class="btn sm">Add</button></form></div></div>'}).join('')
+    :'<div class="empty">'+(S.loaded?'No places yet. Suggest the first one.':'Loading places…')+'</div>';
+}
+$('#locform').addEventListener('submit',async e=>{e.preventDefault();
+  const link=$('#l-link').value.trim();if(link&&!/^https:\/\//i.test(link)){toast('Links need to start with https://');return}
+  const d={name:$('#l-name').value.trim(),link,by:$('#l-by').value.trim(),desc:$('#l-desc').value.trim(),created:Date.now()};if(!d.name||!d.by)return;
+  if(await save(db=>db.collection('locations').add(d),'Place added')){$('#l-name').value='';$('#l-link').value='';$('#l-desc').value=''}});
+$('#loclist').addEventListener('click',async e=>{
+  const lb=e.target.closest('[data-like]'),dl=e.target.closest('[data-ldel]');
+  if(lb){const me=fam(S.me);if(!me){toast('Choose My family at the top to like a place.');return}const id=lb.dataset.like+'__'+me.id;
+    const has=S.likes.some(l=>l.id===id);await save(db=>queue(id,()=>has?db.doc('likes/'+id).delete():db.doc('likes/'+id).set({loc:lb.dataset.like,fam:me.id})))}
+  if(dl){const id=dl.dataset.ldel;if(armed!==id){armed=id;dl.textContent='Tap again to remove';dl.classList.add('warn');setTimeout(()=>{if(armed===id){armed=null;renderPlaces()}},4000);return}
+    armed=null;await save(db=>db.doc('locations/'+id).delete(),'Place removed')}
+});
+$('#loclist').addEventListener('submit',async e=>{const f=e.target.closest('[data-note]');if(!f)return;e.preventDefault();
+  const inp=f.querySelector('input'),t=inp.value.trim();if(!t)return;const me=fam(S.me);
+  const by=me?me.lead+' ('+me.name+')':($('#l-by').value.trim()||'Family member');
+  if(await save(db=>db.collection('notes').add({loc:f.dataset.note,by,text:t,at:Date.now()})))inp.value=''});
+
+/* ---------- welcome ---------- */
+function renderWelcome(){
+  const fs=S.fams,ad=fs.reduce((s,f)=>s+(f.adults||0),0),kd=fs.reduce((s,f)=>s+(f.kids||0),0);
+  const{replied,m}=dayInfo();
+  const best=DAYS.filter(d=>key(d)>=TODAY&&(d.getDay()===0||d.getDay()===6)).map(d=>({k:key(d),n:m[key(d)].length})).sort((a,b)=>a.n-b.n||a.k.localeCompare(b.k))[0];
+  const likeN=id=>S.likes.filter(l=>l.loc===id).length;const top=[...S.locs].sort((a,b)=>likeN(b.id)-likeN(a.id))[0];
+  const st=[[fs.length,'families registered'],[ad+kd,ad+' adults, '+kd+' kids'],[replied.length+' / '+fs.length,'families gave their dates'],
+    [replied.length&&best?nice(best.k):'Open','best weekend so far'],[top?top.name:'Open',top?likeN(top.id)+' likes, top place':'no places suggested yet']];
+  $('#stats').innerHTML=st.map(([b,s])=>'<div class="stat"><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
+  $('#legend').innerHTML=fs.map(f=>'<span class="chip"><span class="dot" style="background:'+esc(f.color||PAL[0])+'"></span>'+esc(f.name)+' ('+((f.adults||0)+(f.kids||0))+')</span>').join('');
+  $('#scenehint').textContent=fs.length?'Drag the garden to look around. Shirt colours match each family.':'Drag the garden to look around. These 20 guests are placeholders until families register.';
+  if(R)R.setPeople(fs);
+}
+function renderAll(){renderMe();renderFams();renderDates();renderSugs();renderPlaces();renderWelcome()}
+
+/* ---------- 3D garden ---------- */
+let R=null;
+function initScene(){
+  const box=$('#scene');const T=window.THREE;
+  if(!T){box.classList.add('noscene');return}
+  let renderer;try{renderer=new T.WebGLRenderer({antialias:true})}catch(e){box.classList.add('noscene');return}
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  box.prepend(renderer.domElement);
+  const lab=document.createElement('div');lab.className='labels';lab.setAttribute('aria-hidden','true');renderer.domElement.after(lab);
+  const V=new T.Vector3();
+  const scene=new T.Scene();scene.background=new T.Color(0xbfe6ff);scene.fog=new T.Fog(0xbfe6ff,45,95);
+  const cam=new T.PerspectiveCamera(38,1,.1,200);
+  scene.add(new T.HemisphereLight(0xffffff,0x5e9e4c,.75));
+  const sun=new T.DirectionalLight(0xfff4dd,.85);sun.position.set(12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22});scene.add(sun);
+  const M=c=>new T.MeshLambertMaterial({color:c});
+  const add=(geo,mat,x,y,z,o={})=>{const me=new T.Mesh(geo,mat);me.position.set(x,y,z);me.castShadow=o.cast!==false;me.receiveShadow=true;if(o.ry)me.rotation.y=o.ry;(o.to||scene).add(me);return me};
+  const ground=add(new T.PlaneGeometry(90,90),M(0x86cf6e),0,0,0,{cast:false});ground.rotation.x=-Math.PI/2;
+  const flat=(w,d,c,x,z,y=.02)=>{const p=add(new T.PlaneGeometry(w,d),M(c),x,y,z,{cast:false});p.rotation.x=-Math.PI/2};
+  flat(9,4.5,0xe9dcc6,1.5,-3);flat(10,7,0xd8b48a,-6.5,2.2);flat(2.2,6,0xe9dcc6,-.4,2.5,.015);
+  // house
+  add(new T.BoxGeometry(11,4.2,6),M(0xfdf6ec),0,2.1,-8);
+  const roof=add(new T.ConeGeometry(8.4,3.2,4),M(0xd9633b),0,5.8,-8,{ry:Math.PI/4});roof.scale.set(1,1,.72);
+  add(new T.BoxGeometry(1.4,2.5,.1),M(0x8a5a3c),0,1.25,-4.96);
+  for(const x of[-3.6,3.6])add(new T.BoxGeometry(1.8,1.3,.1),M(0x9fd3ff),x,2.4,-4.96);
+  add(new T.BoxGeometry(11.6,.25,1.6),M(0xc9b79c),0,.12,-4.3);
+  // pool
+  add(new T.BoxGeometry(8.6,.3,5.6),M(0xf4f1ea),-6.5,.15,2.05);
+  const water=add(new T.BoxGeometry(7.6,1.9,4.6),new T.MeshPhongMaterial({color:0x2fb3ee,shininess:90}),-6.5,-.6,2.05,{cast:false});
+  const ring=add(new T.TorusGeometry(.45,.16,8,18),M(0xff5a5f),-4.6,.4,3.1);ring.rotation.x=Math.PI/2;
+  // umbrella + loungers
+  add(new T.CylinderGeometry(.06,.06,3,6),M(0xffffff),-1.2,1.5,6.4);
+  const um=add(new T.ConeGeometry(1.8,.8,8),M(0xffc23d),-1.2,3.1,6.4);
+  for(const x of[-9,-6.8])add(new T.BoxGeometry(.9,.3,2),M(0xffffff),x,.15,6.4);
+  // bbq corner
+  const grill=new T.Group();grill.position.set(8,0,1.2);scene.add(grill);
+  for(const[x,z]of[[-.5,-.3],[.5,-.3],[-.5,.3],[.5,.3]])add(new T.BoxGeometry(.08,.9,.08),M(0x333333),x,.45,z,{to:grill});
+  add(new T.BoxGeometry(1.3,.35,.8),M(0x2a2a2a),0,1.05,0,{to:grill});
+  add(new T.BoxGeometry(1.2,.05,.7),new T.MeshBasicMaterial({color:0xff6b35}),0,1.24,0,{to:grill});
+  for(let i=0;i<4;i++)add(new T.CylinderGeometry(.06,.06,.5,6),M(0x8b3a1a),-.35+i*.23,1.3,0,{to:grill,ry:0}).rotation.z=Math.PI/2;
+  const smoke=[];for(let i=0;i<7;i++){const s=add(new T.SphereGeometry(.25,8,6),new T.MeshLambertMaterial({color:0xdddddd,transparent:true,opacity:.5}),8,1.4+i*.4,1.2,{cast:false});s.userData.o=i/7;smoke.push(s)}
+  // picnic table with food
+  const tb=new T.Group();tb.position.set(6.5,0,-2.5);scene.add(tb);
+  add(new T.BoxGeometry(3,.15,1.3),M(0xb07a4a),0,.85,0,{to:tb});
+  for(const x of[-1.3,1.3])add(new T.BoxGeometry(.15,.85,1.1),M(0x8a5a3c),x,.42,0,{to:tb});
+  for(const z of[-1,1])add(new T.BoxGeometry(3,.12,.4),M(0xb07a4a),0,.5,z,{to:tb});
+  [[0xff5a5f,-.9],[0xffc23d,0],[0x3bb273,.9]].forEach(([c,x])=>add(new T.CylinderGeometry(.3,.25,.12,12),M(c),x,1,0,{to:tb}));
+  // bunting between house and tree line
+  for(let i=0;i<14;i++){const f=add(new T.ConeGeometry(.22,.45,3),M([0xff5a5f,0xffc23d,0x2f6fe4,0x3bb273][i%4]),-6.5+i,3.6-Math.sin(i/13*Math.PI)*.6,-4.4,{cast:false});f.rotation.x=Math.PI}
+  // trees
+  for(const[x,z,s]of[[-15,-6,1.2],[14,-7,1.3],[-14,11,1],[15,9,1.1],[10,-11,1],[-10,-12,1.2],[16,2,.9],[-17,3,1]]){
+    add(new T.CylinderGeometry(.25*s,.35*s,2.4*s,7),M(0x8a5a3c),x,1.2*s,z);
+    add(new T.SphereGeometry(1.6*s,10,8),M(0x3f9e4d),x,3.2*s,z);add(new T.SphereGeometry(1.1*s,10,8),M(0x56b85f),x+.6*s,4*s,z+.3)}
+
+  // people
+  const SKIN=[0xf1c27d,0xe0ac69,0xc68642,0x8d5524,0xffdbac],HAIR=[0x2b1d14,0x3b2a20,0x111111,0x5a3a22],SCARF=[0xf7c6d9,0xc9e4f6,0xfde2a7,0xd8c7f0,0xffffff];
+  const POOL={x:[-9.8,-3.2],z:[.3,3.8]};
+  const ZONES=[{x:[-1,5],z:[-3.8,-1.6]},{x:[-1,11],z:[6,11]},{x:[5.5,10.5],z:[2.2,4.5]},{x:[-10.5,-2],z:[5.4,7.2]},{x:[-.5,4],z:[.5,4.5]},{x:[4.5,9],z:[-4.2,-3.6]}];
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const pick=a=>a[Math.floor(rnd()*a.length)],inR=(r)=>[r.x[0]+rnd()*(r.x[1]-r.x[0]),r.z[0]+rnd()*(r.z[1]-r.z[0])];
+  const inPool=(x,z)=>x>-11&&x<-2&&z>-.8&&z<5;
+  let people=[];
+  function person(color,kid,swim,chef,name){
+    const g=new T.Group(),skin=pick(SKIN),shirt=M(new T.Color(color)),legM=M(kid?0x3d6fb8:0x2b3352);
+    const legs=[],arms=[];
+    for(const x of[-.13,.13]){const p=new T.Group();p.position.set(x,.72,0);g.add(p);add(new T.BoxGeometry(.2,.72,.22),legM,0,-.36,0,{to:p});legs.push(p)}
+    add(new T.CylinderGeometry(.31,.38,.85,12),shirt,0,1.12,0,{to:g});
+    for(const x of[-.42,.42]){const p=new T.Group();p.position.set(x,1.48,0);g.add(p);add(new T.BoxGeometry(.16,.62,.18),shirt,0,-.29,0,{to:p});add(new T.SphereGeometry(.1,8,6),M(skin),0,-.62,0,{to:p});arms.push(p)}
+    add(new T.SphereGeometry(.29,14,10),M(skin),0,1.84,0,{to:g});
+    if(!kid&&rnd()<.4){add(new T.SphereGeometry(.335,14,10),M(pick(SCARF)),0,1.86,-.03,{to:g});add(new T.ConeGeometry(.42,.5,14),M(pick(SCARF)),0,1.55,-.02,{to:g})}
+    else add(new T.SphereGeometry(.305,12,8,0,Math.PI*2,0,Math.PI/2.1),M(pick(HAIR)),0,1.88,-.02,{to:g});
+    for(const x of[-.1,.1])add(new T.SphereGeometry(.035,6,4),M(0x111111),x,1.88,.26,{to:g,cast:false});
+    if(chef){add(new T.CylinderGeometry(.22,.2,.35,10),M(0xffffff),0,2.2,0,{to:g})}
+    const s=kid?.64:1;g.scale.set(s,s,s);scene.add(g);
+    const p={g,legs,arms,kid,swim,chef,s,path:[],wait:rnd()*3,sp:(kid?1.7:1.15)*(.85+rnd()*.3),ph:rnd()*6};
+    if(name){const el=document.createElement('span');el.className='pl';const w=String(name).trim();el.textContent=w.length>14?w.split(/\s+/)[0]:w;el.style.borderColor=color;lab.append(el);p.el=el}
+    let start=swim?inR(POOL):chef?[8,2.3]:inR(pick(ZONES));g.position.set(start[0],swim?-1.15*s:0,start[1]);g.rotation.y=rnd()*6;
+    p.base=swim?.45-1.84*s:0;g.position.y=p.base;return p;
+  }
+  function plan(p){
+    if(p.chef){p.path=[[7.4+rnd()*1.2,2.2+rnd()*.4]];return}
+    if(p.swim){p.path=[inR(POOL)];return}
+    const b=inR(pick(ZONES)),a=[p.g.position.x,p.g.position.z];let cross=false;
+    for(let i=1;i<10;i++){const t=i/10;if(inPool(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))cross=true}
+    p.path=cross?[[-1.2,5.4],b]:[b];
+  }
+  function setPeople(fs){
+    let list=[];
+    if(fs.length)for(const f of fs){const ms=(f.members||[]).map(mem).filter(m=>m.name);
+      if(ms.length)ms.forEach(m=>list.push([f.color,m.age!==''&&m.age<KID,m.name]));
+      else{for(let i=0;i<(f.adults||0);i++)list.push([f.color,false,i?'':f.name]);for(let i=0;i<(f.kids||0);i++)list.push([f.color,true,''])}}
+    else for(let i=0;i<20;i++)list.push([PAL[i%PAL.length],i%3===2,'']);
+    list=list.slice(0,70);
+    const sig=JSON.stringify(list);if(sig===R.sig)return;R.sig=sig;
+    for(const p of people)scene.remove(p.g);lab.innerHTML='';seed=11;
+    let chef=false;people=list.map(([c,kid,nm])=>{const swim=kid?rnd()<.35:rnd()<.08;const ch=!chef&&!kid&&!swim;if(ch)chef=true;return person(c,kid,swim,ch,nm)});
+    draw(0);
+  }
+  let ang=0,drag=null,off=0,t=0,last=performance.now();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv=renderer.domElement;
+  cv.addEventListener('pointerdown',e=>{drag=e.clientX;cv.style.cursor='grabbing'});
+  addEventListener('pointermove',e=>{if(drag===null)return;off+=(e.clientX-drag)*.006;drag=e.clientX;if(reduce)draw(0)});
+  addEventListener('pointerup',()=>{drag=null;cv.style.cursor='grab'});
+  function fit(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();R.rad=w<600?46:w<900?40:34;R.lx=w>=700?-9:0;draw(0)}
+  function draw(dt){
+    t+=dt;ang=(reduce?0:Math.sin(t*.07)*.45)+off;
+    const r=R.rad||34,lx=R.lx||0;cam.position.set(Math.sin(ang)*r+lx,r*.52,Math.cos(ang)*r);cam.lookAt(lx,0,box.clientWidth<600?-3:-1);
+    for(const p of people){
+      const g=p.g;p.ph+=dt;
+      if(p.wait>0){p.wait-=dt;if(p.wait<=0)plan(p);
+        p.legs.forEach(l=>l.rotation.x*=.8);
+        if(p.chef){p.arms[1].rotation.x=-1.2+Math.sin(p.ph*5)*.4}else if(p.swim){p.arms.forEach((a,i)=>a.rotation.x=Math.sin(p.ph*3+i*3)*1.5);}
+        else{p.arms.forEach(a=>a.rotation.x*=.8);if(p.kid)g.position.y=Math.abs(Math.sin(p.ph*6))*.25}
+        if(p.swim)g.position.y=p.base+Math.sin(p.ph*2)*.04;
+        continue}
+      if(!p.path.length){p.wait=1+rnd()*4;continue}
+      const[tx,tz]=p.path[0],dx=tx-g.position.x,dz=tz-g.position.z,d=Math.hypot(dx,dz);
+      if(d<.12){p.path.shift();if(!p.path.length)p.wait=1.5+rnd()*5;continue}
+      const st=Math.min(d,p.sp*(p.swim?.5:1)*dt);g.position.x+=dx/d*st;g.position.z+=dz/d*st;
+      const want=Math.atan2(dx,dz);let da=want-g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));g.rotation.y+=da*Math.min(1,dt*6);
+      const sw=Math.sin(p.ph*(p.kid?11:8));
+      if(p.swim){p.arms.forEach((a,i)=>a.rotation.x=Math.sin(p.ph*4+i*3)*1.8)}
+      else{p.legs[0].rotation.x=sw*.6;p.legs[1].rotation.x=-sw*.6;p.arms[0].rotation.x=-sw*.5;p.arms[1].rotation.x=sw*.5;if(!p.chef)g.position.y=Math.abs(sw)*.06}
+    }
+    for(const s of smoke){const k=(s.userData.o+t*.18)%1;s.position.set(8+Math.sin(k*9)*.3,1.4+k*3.2,1.2+k*.6);s.scale.setScalar(.5+k*1.6);s.material.opacity=.55*(1-k)}
+    ring.position.y=.4+Math.sin(t*1.6)*.05;ring.rotation.z=t*.2;um.rotation.y=Math.sin(t*.5)*.05;
+    renderer.render(scene,cam);
+    const W=box.clientWidth,H=box.clientHeight;
+    for(const p of people){if(!p.el)continue;V.copy(p.g.position);V.y+=2.5*p.s;V.project(cam);
+      if(V.z>1||V.x<-1.1||V.x>1.1){p.el.hidden=true;continue}p.el.hidden=false;
+      p.el.style.transform='translate('+((V.x+1)/2*W).toFixed(1)+'px,'+((1-V.y)/2*H).toFixed(1)+'px) translate(-50%,-100%)'}
+  }
+  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(sceneOn&&!document.hidden&&!reduce)draw(dt);requestAnimationFrame(loop)}
+  R={setPeople,fit,sig:'',rad:27};
+  const ro=new ResizeObserver(fit);ro.observe(box);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- data ---------- */
+/* A small store on one Supabase table (fd_items: col, id, data). Same shape the page already uses:
+   collection(name).onSnapshot / add / doc(id).set / update / delete. */
+function makeDb(sb){
+  const T='fd_items',subs={},cache={},sig={};
+  const snap=rows=>({docs:rows.map(r=>({id:r.id,data:()=>r.data||{}})),metadata:{fromCache:false}});
+  async function refresh(col){
+    const{data,error}=await sb.from(T).select('id,data').eq('col',col).limit(2000);
+    if(error)throw error;const s=JSON.stringify(data);cache[col]=data;
+    if(s===sig[col])return;sig[col]=s;(subs[col]||[]).forEach(cb=>cb(snap(data)));
+  }
+  let tm;const refreshAll=()=>{clearTimeout(tm);tm=setTimeout(()=>Object.keys(subs).forEach(c=>refresh(c).catch(()=>{})),250)};
+  sb.channel('fd-live').on('postgres_changes',{event:'*',schema:'public',table:T},refreshAll).subscribe();
+  setInterval(()=>{if(!document.hidden)refreshAll()},30000);
+  addEventListener('focus',refreshAll);
+  const now=()=>new Date().toISOString();
+  const ref=(col,id)=>({id,
+    async set(d){const{error}=await sb.from(T).upsert({col,id,data:d,updated_at:now()});if(error)throw error;refresh(col).catch(()=>{})},
+    async update(d){const cur=(cache[col]||[]).find(r=>r.id===id);
+      const{error}=await sb.from(T).update({data:{...(cur?cur.data:{}),...d},updated_at:now()}).eq('col',col).eq('id',id);if(error)throw error;refresh(col).catch(()=>{})},
+    async delete(){const{error}=await sb.from(T).delete().eq('col',col).eq('id',id);if(error)throw error;refresh(col).catch(()=>{})}});
+  return{
+    collection:col=>({
+      onSnapshot(cb,err){(subs[col]=subs[col]||[]).push(cb);refresh(col).catch(e=>err&&err(e));return()=>{}},
+      async add(d){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);await ref(col,id).set(d);return{id}},
+      doc:id=>ref(col,id)}),
+    doc:p=>{const[c,i]=p.split('/');return ref(c,i)}
+  };
+}
+async function connect(){
+  const timer=setTimeout(()=>status('Still connecting to the shared family list…'),10000);
+  let db=null;
+  try{if(window.supabase&&/^https:\/\//.test(SUPABASE_URL))db=makeDb(window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY))}catch(e){}
+  if(!db){clearTimeout(timer);S.loaded=true;status(/^https:/.test(SUPABASE_URL)?"Couldn't reach the shared list. Check your internet and refresh.":'The shared list is not set up yet.');renderAll();return}
+  S.db=db;let done=0;
+  const sub=(col,k)=>db.collection(col).onSnapshot(s=>{
+    S[k]=s.docs.map(d=>({id:d.id,...d.data(),unavailable:[...((d.data()||{}).unavailable||[])]}));
+    if(!s.metadata.fromCache&&!S['_'+k]){S['_'+k]=1;if(++done===6){clearTimeout(timer);status('')}S.loaded=done>=1&&!!S._fams}
+    renderAll()
+  },()=>{clearTimeout(timer);status("Couldn't load the shared list right now. Please refresh later.")});
+  sub('families','fams');sub('locations','locs');sub('notes','notes');sub('likes','likes');sub('dates','sugs');sub('datelikes','dlikes');
+}
+
+resetForm();route();renderAll();
+try{initScene();R&&R.setPeople(S.fams)}catch(e){$('#scene').classList.add('noscene')}
+connect();
+}
+</script>
+</body>
+</html>
